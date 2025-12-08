@@ -1,0 +1,100 @@
+[build-system]
+requires = ["setuptools>=68.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "asb-doc-automation"
+version = "0.1.0"
+description = "Production-ready LangGraph system for WIR document processing"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+    {name = "ASB Team", email = "team@asb.com"}
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3.11",
+]
+
+dependencies = [
+    # Core LangGraph
+    "langgraph>=0.0.41",
+    "langchain>=0.1.0",
+    "langchain-core>=0.1.0",
+    
+    # API Framework
+    "fastapi>=0.104.0",
+    "uvicorn[standard]>=0.24.0",
+    "python-multipart>=0.0.6",
+    
+    # Data Validation
+    "pydantic>=2.5.0",
+    "pydantic-settings>=2.1.0",
+    
+    # Database
+    "sqlalchemy>=2.0.0",
+    "alembic>=1.13.0",
+    
+    # LLM Integration
+    "groq>=0.4.0",
+    "openai>=1.6.0",
+    
+    # OCR - Google Vision
+    "google-cloud-vision>=3.5.0",
+    
+    # Document Processing
+    "pypdf2>=3.0.0",
+    "python-docx>=1.1.0",
+    "openpyxl>=3.1.0",
+    "pillow>=10.1.0",
+    
+    # Monitoring & Logging
+    "prometheus-client>=0.19.0",
+    "structlog>=23.0.0",
+    "python-json-logger>=2.0.0",
+    
+    # Utilities
+    "python-dotenv>=1.0.0",
+    "httpx>=0.25.0",
+    "tenacity>=8.2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.21.0",
+    "pytest-cov>=4.1.0",
+    "black>=23.11.0",
+    "ruff>=0.1.6",
+    "mypy>=1.7.0",
+    "pre-commit>=3.5.0",
+]
+
+[tool.setuptools]
+packages = ["config", "src"]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+include = '\.pyi?$'
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+select = ["E", "F", "I", "N", "W", "B", "C4", "SIM"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+python_classes = "Test*"
+python_functions = "test_*"
+addopts = "-v --cov=src --cov-report=html --cov-report=term"
+asyncio_mode = "auto"

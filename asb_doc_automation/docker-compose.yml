@@ -1,0 +1,87 @@
+version: '3.8'
+
+services:
+  # Backend API
+  api:
+    build:
+      context: ../..
+      dockerfile: deployments/docker/Dockerfile.api
+    container_name: asb_api
+    ports:
+      - "8000:8000"
+    environment:
+      - ENVIRONMENT=production
+      - DATABASE_URL=sqlite:////app/data/workflows.db
+      - INPUT_DIR=/app/input
+      - OUTPUT_DIR=/app/output
+      - LOG_LEVEL=INFO
+      - ENABLE_METRICS=true
+    env_file:
+      - ../../.env
+    volumes:
+      - api_data:/app/data
+      - input_files:/app/input
+      - output_files:/app/output
+      - api_logs:/app/logs
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import requests; requests.get('http://localhost:8000/api/v1/health/ping')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - asb_network
+
+  # Frontend
+  frontend:
+    build:
+      context: ../..
+      dockerfile: deployments/docker/Dockerfile.frontend
+    container_name: asb_frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:3000/"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+    networks:
+      - asb_network
+
+  # Prometheus (optional)
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: asb_prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ../../monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus_data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+    restart: unless-stopped
+    networks:
+      - asb_network
+    profiles:
+      - monitoring
+
+volumes:
+  api_data:
+    driver: local
+  input_files:
+    driver: local
+  output_files:
+    driver: local
+  api_logs:
+    driver: local
+  prometheus_data:
+    driver: local
+
+networks:
+  asb_network:
+    driver: bridge

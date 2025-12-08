@@ -3,24 +3,126 @@ __pycache__/
 *.py[cod]
 *$py.class
 *.so
-.env
-.venv
-env/
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
 venv/
+env/
 ENV/
-env.bak/
-venv.bak/
+.venv
 
-# Project Output
-output/
-*.log
-*.tmp
-temp/
-
-# IDE
+# IDEs
 .vscode/
 .idea/
+*.swp
+*.swo
+*~
+.DS_Store
 
-# OS
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.hypothesis/
+*.cover
+
+# Environment
+.env
+.env.local
+.env.production
+
+# Logs
+logs/
+*.log
+
+# Database
+data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Outputs
+output/*
+!output/.gitkeep
+
+# Inputs (keep structure but ignore uploaded files)
+input/*
+!input/README.md
+!input/.gitkeep
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Docker
+.docker/
+
+# Node (Frontend)
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+frontend/.vite/
+frontend/.turbo/
+frontend/coverage/
+
+# Next.js Frontend
+asb_doc_automation/nextjs-frontend/node_modules/
+asb_doc_automation/nextjs-frontend/.next/
+asb_doc_automation/nextjs-frontend/out/
+asb_doc_automation/nextjs-frontend/.turbo/
+asb_doc_automation/nextjs-frontend/coverage/
+next-env.d.ts
+
+# Temp uploads
+temp_uploads/*
+!temp_uploads/.gitkeep
+
+# Jupyter
+.ipynb_checkpoints/
+
+# MyPy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Ruff
+.ruff_cache/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
 Thumbs.db
+ehthumbs.db
 Desktop.ini
+
+# Credentials
+*.json
+!config/*.json
+!package.json
+!package-lock.json
+!tsconfig.json
+service-account*.json
+credentials*.json
+
+# Snyk Security Extension - AI Rules (auto-generated)
+.github/instructions/snyk_rules.instructions.md
