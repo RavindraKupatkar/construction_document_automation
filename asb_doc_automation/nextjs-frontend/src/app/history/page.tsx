@@ -426,7 +426,7 @@ export default function HistoryPage() {
                           </div>
                         </div>
                         <a
-                          href={`http://localhost:8000/api/download/${doc.pipeline_id}/${doc.document_type}`}
+                          href={`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'}/api/download/${encodeURIComponent(doc.pipeline_id)}/${encodeURIComponent(doc.document_type)}`}
                           download={doc.file_name}
                           className="ml-4 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors flex items-center gap-2"
                         >

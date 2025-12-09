@@ -5,6 +5,8 @@ from typing import Optional
 from pathlib import Path
 from datetime import datetime
 import shutil
+import os
+import re
 
 from config.settings import get_settings
 from config.dependencies import get_container
@@ -122,14 +124,29 @@ async def list_outputs():
 async def download_file(filename: str):
     """Download generated document"""
     settings = get_settings()
-    file_path = settings.output_dir / filename
+    
+    # Sanitize filename to prevent path traversal
+    safe_filename = os.path.basename(filename)
+    if not re.match(r'^[a-zA-Z0-9_\-\.]+$', safe_filename):
+        raise HTTPException(status_code=400, detail="Invalid filename")
+    
+    file_path = settings.output_dir / safe_filename
+    
+    # Ensure the resolved path is within output directory
+    try:
+        file_path = file_path.resolve()
+        output_dir = settings.output_dir.resolve()
+        if not str(file_path).startswith(str(output_dir)):
+            raise HTTPException(status_code=403, detail="Access denied")
+    except (ValueError, OSError):
+        raise HTTPException(status_code=400, detail="Invalid file path")
     
     if not file_path.exists():
         raise HTTPException(status_code=404, detail="File not found")
     
     return FileResponse(
         path=str(file_path),
-        filename=filename,
+        filename=safe_filename,
         media_type='application/vnd.openxmlformats-officedocument.wordprocessingml.document'
     )
 
@@ -139,7 +156,22 @@ async def delete_output(filename: str):
     """Delete a generated document"""
     settings = get_settings()
     container = get_container()
-    file_path = settings.output_dir / filename
+    
+    # Sanitize filename to prevent path traversal
+    safe_filename = os.path.basename(filename)
+    if not re.match(r'^[a-zA-Z0-9_\-\.]+$', safe_filename):
+        raise HTTPException(status_code=400, detail="Invalid filename")
+    
+    file_path = settings.output_dir / safe_filename
+    
+    # Ensure the resolved path is within output directory
+    try:
+        file_path = file_path.resolve()
+        output_dir = settings.output_dir.resolve()
+        if not str(file_path).startswith(str(output_dir)):
+            raise HTTPException(status_code=403, detail="Access denied")
+    except (ValueError, OSError):
+        raise HTTPException(status_code=400, detail="Invalid file path")
     
     if not file_path.exists():
         raise HTTPException(status_code=404, detail="File not found")

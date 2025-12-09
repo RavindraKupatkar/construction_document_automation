@@ -4,6 +4,7 @@ Creates and configures the FastAPI application instance
 """
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.trustedhost import TrustedHostMiddleware
 from fastapi.responses import JSONResponse
 from datetime import datetime
 
@@ -28,6 +29,13 @@ def create_app() -> FastAPI:
         redoc_url="/redoc"
     )
     
+    # Security: Add trusted host middleware
+    if settings.environment == "production":
+        app.add_middleware(
+            TrustedHostMiddleware,
+            allowed_hosts=["*.run.app", "*.vercel.app", "localhost"]
+        )
+    
     # Configure CORS
     app.add_middleware(
         CORSMiddleware,
@@ -35,6 +43,7 @@ def create_app() -> FastAPI:
         allow_credentials=True,
         allow_methods=["*"],
         allow_headers=["*"],
+        max_age=3600,  # Cache preflight requests for 1 hour
     )
     
     # Register routes
