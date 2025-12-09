@@ -48,9 +48,26 @@ def create_app() -> FastAPI:
     # Startup event
     @app.on_event("startup")
     async def startup_event():
+        """Initialize application on startup"""
+        import os
+        
+        # Create necessary directories
+        directories = [
+            settings.input_dir,
+            settings.output_dir,
+            settings.logs_dir,
+            settings.templates_dir,
+            settings.temp_uploads_dir
+        ]
+        
+        for directory in directories:
+            os.makedirs(directory, exist_ok=True)
+            container.logger.info(f"Ensured directory exists: {directory}")
+        
         container.logger.info(f"Starting {settings.app_name} v{settings.app_version}")
         container.logger.info(f"Environment: {settings.environment}")
         container.logger.info(f"Debug mode: {settings.debug}")
+        container.logger.info(f"CORS origins: {settings.cors_origins}")
     
     # Shutdown event
     @app.on_event("shutdown")

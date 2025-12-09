@@ -1,0 +1,65 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.venv/
+venv/
+ENV/
+env/
+
+# Development
+.git/
+.github/
+.vscode/
+.idea/
+*.md
+!README.md
+
+# Environment files
+.env
+.env.local
+.env.*.local
+google_cloud_credentials.json
+
+# Logs and databases
+logs/
+*.log
+*.db
+*.sqlite
+*.sqlite3
+workflows.db
+
+# Output and temporary files
+output/*
+input/*
+temp_uploads/*
+!input/.gitkeep
+!output/.gitkeep
+!temp_uploads/.gitkeep
+
+# Node.js (if building from root)
+node_modules/
+.next/
+nextjs-frontend/
+
+# Tests
+tests/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Documentation
+docs/
+DEPLOYMENT.md
+deploy.sh
+deploy.ps1
+deploy-cloudrun.ps1
+
+# OS files
+.DS_Store
+Thumbs.db
+*.swp
+*~

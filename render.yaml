@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: asb-doc-automation-api
+    runtime: python
+    plan: free
+    region: oregon
+    branch: MVP-1
+    buildCommand: cd asb_doc_automation && pip install -r requirements.txt
+    startCommand: cd asb_doc_automation && uvicorn src.presentation.api.app:app --host 0.0.0.0 --port $PORT --workers 1
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: GROQ_API_KEY
+        sync: false
+      - key: ENVIRONMENT
+        value: production
+      - key: FRONTEND_URL
+        sync: false
+      - key: PORT
+        value: 8000
+      - key: API_HOST
+        value: 0.0.0.0
+    healthCheckPath: /api/v1/health/ping
+    autoDeploy: true
